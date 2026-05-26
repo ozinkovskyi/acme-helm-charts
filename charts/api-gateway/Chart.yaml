@@ -2,5 +2,5 @@ apiVersion: v2
 name: api-gateway
 description: HTTP edge for the Acme Workflow platform
 type: application
-version: 0.8.2
+version: 0.8.3
 appVersion: "1.12.4"
