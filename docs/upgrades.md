@@ -28,3 +28,7 @@ If the underlying service requires a database migration (rare):
 3. Document the migration in the source repo's CHANGELOG.md
 
 Currently NO chart has a pre-install hook — migrations are run out-of-band by the source repo's CI before the chart bump PR is opened. This keeps charts simple at the cost of one manual step.
+
+## Helm test job (planned)
+
+Each chart should ship a `templates/tests/connection.yaml` that runs `helm test` against the deployed release (curl /health, etc.). Not yet implemented — tracked in OPS-2103.
