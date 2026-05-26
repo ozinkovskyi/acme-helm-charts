@@ -1,0 +1,22 @@
+global:
+  imageTag: ""  # follow latest tagged release per chart
+  postgres:
+    host: acme-staging.cluster-yyy.us-east-1.rds.amazonaws.com
+  redis:
+    host: acme-staging-cache.yyy.use1.cache.amazonaws.com
+
+api-gateway:
+  replicas: 2
+
+workflows-engine:
+  replicas: 3
+  worker:
+    replicas: 4
+
+admin-ui:
+  replicas: 1
+  ingress:
+    hosts:
+      - host: app-staging.acmeworkflow.example
+        paths:
+          - { path: /, pathType: Prefix }

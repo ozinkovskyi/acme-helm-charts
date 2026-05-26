@@ -1,0 +1,6 @@
+apiVersion: v2
+name: workflows-engine
+description: Workflow execution engine + BullMQ worker pool
+type: application
+version: 0.9.4
+appVersion: "2.1.0"

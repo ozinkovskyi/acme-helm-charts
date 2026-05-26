@@ -1,0 +1,42 @@
+# Global defaults inherited by subcharts. Per-env overrides in /values/.
+global:
+  imagePullPolicy: IfNotPresent
+  imageRegistry: ghcr.io/ozinkovskyi
+  imageTag: "" # empty = use appVersion from each chart
+  postgres:
+    host: acme-prod.cluster-xxx.us-east-1.rds.amazonaws.com
+    port: 5432
+    database: acme
+    secretName: acme-db-credentials
+  redis:
+    host: acme-prod-cache.xxx.use1.cache.amazonaws.com
+    port: 6379
+
+api-gateway:
+  enabled: true
+  replicas: 3
+  resources:
+    requests: { cpu: 200m, memory: 256Mi }
+    limits: { cpu: 1, memory: 512Mi }
+
+auth-svc:
+  enabled: true
+  replicas: 2
+
+billing-svc:
+  enabled: true
+  replicas: 2
+
+notifications-svc:
+  enabled: true
+  replicas: 2
+
+workflows-engine:
+  enabled: true
+  replicas: 4
+  worker:
+    replicas: 6
+
+admin-ui:
+  enabled: true
+  replicas: 2

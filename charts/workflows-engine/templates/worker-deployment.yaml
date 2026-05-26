@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-worker
+  labels:
+    app: workflows-engine
+    component: worker
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector:
+    matchLabels: { app: workflows-engine, component: worker }
+  template:
+    metadata:
+      labels: { app: workflows-engine, component: worker }
+    spec:
+      containers:
+        - name: worker
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          args: ["worker"]
+          # Worker exposes /health on 4001 for the BullMQ singleton-guard heartbeat.
+          ports:
+            - { name: health, containerPort: 4001 }
+          resources:
+            {{- toYaml .Values.worker.resources | nindent 12 }}

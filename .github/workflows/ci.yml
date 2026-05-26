@@ -1,0 +1,19 @@
+name: helm-lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: "3.16.0"
+      - run: helm lint charts/*
+      - name: Template render
+        run: |
+          for c in charts/api-gateway charts/auth-svc charts/billing-svc charts/workflows-engine; do
+            helm template "$c" --debug > /dev/null
+          done

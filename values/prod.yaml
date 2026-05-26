@@ -1,0 +1,28 @@
+# Production-specific overrides applied on top of platform/values.yaml.
+global:
+  imageTag: "2026.05.0"
+  postgres:
+    host: acme-prod.cluster-xxx.us-east-1.rds.amazonaws.com
+  redis:
+    host: acme-prod-cache.xxx.use1.cache.amazonaws.com
+
+api-gateway:
+  replicas: 5
+  ingress:
+    hosts:
+      - host: api.acmeworkflow.example
+        paths:
+          - { path: /, pathType: Prefix }
+
+workflows-engine:
+  replicas: 8
+  worker:
+    replicas: 12
+
+admin-ui:
+  replicas: 4
+  ingress:
+    hosts:
+      - host: app.acmeworkflow.example
+        paths:
+          - { path: /, pathType: Prefix }
